@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Stream Deck</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="link">
+        <div>
+          <h1 id="state" role="status"></h1>
+          <p id="advice"></p>
+        </div>
+        <button id="install" hidden></button>
+        <p id="problem" role="alert" hidden></p>
+      </section>
+      <section>
+        <h2 id="keys-title"></h2>
+        <p class="note" id="keys-note"></p>
+        <div id="groups"></div>
+      </section>
+    </main>
+  </body>
+</html>
