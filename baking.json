@@ -1,0 +1,51 @@
+{
+  "id": "baking.stream-deck",
+  "name": "Stream Deck",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Puts the match, and the controls of the other plugins, on the keys of a Stream Deck.",
+  "author": "Quillianne",
+  "license": "GPL-3.0-or-later",
+  "access": {
+    "network": "Listens on this computer only, for the BakingRL plugin of Elgato's Stream Deck software. Nothing goes to the Internet.",
+    "programs": "Opens the BakingRL plugin in Elgato's Stream Deck software when you ask to install it."
+  },
+  "logic": { "node": "dist/main.js" },
+  "web": "dist/web",
+  "pages": {
+    "keys": { "kind": "panel", "title": "Stream Deck", "file": "index.html" }
+  },
+  "provides": ["contracts/stream-deck.json"],
+  "extends": [
+    {
+      "point": "baking.stream-deck@1/keys",
+      "entry": {
+        "group": { "en": "Match", "fr": "Match" },
+        "state": "baking.stream-deck@1/matchKeys",
+        "keys": [
+          { "id": "score", "title": { "en": "Score", "fr": "Score" } },
+          { "id": "clock", "title": { "en": "Clock", "fr": "Temps" } }
+        ]
+      }
+    },
+    {
+      "point": "baking.stream-deck@1/keys",
+      "entry": {
+        "group": { "en": "Boost", "fr": "Boost" },
+        "state": "baking.stream-deck@1/matchKeys",
+        "keys": [
+          { "id": "boost", "title": { "en": "Followed player, or you", "fr": "Joueur suivi, ou toi" } },
+          { "id": "boostBlue1", "title": { "en": "Blue 1", "fr": "Bleu 1" } },
+          { "id": "boostBlue2", "title": { "en": "Blue 2", "fr": "Bleu 2" } },
+          { "id": "boostBlue3", "title": { "en": "Blue 3", "fr": "Bleu 3" } },
+          { "id": "boostBlue4", "title": { "en": "Blue 4", "fr": "Bleu 4" } },
+          { "id": "boostOrange1", "title": { "en": "Orange 1", "fr": "Orange 1" } },
+          { "id": "boostOrange2", "title": { "en": "Orange 2", "fr": "Orange 2" } },
+          { "id": "boostOrange3", "title": { "en": "Orange 3", "fr": "Orange 3" } },
+          { "id": "boostOrange4", "title": { "en": "Orange 4", "fr": "Orange 4" } }
+        ]
+      }
+    }
+  ],
+  "files": ["dist/BakingRL.streamDeckPlugin"]
+}
