@@ -1,0 +1,72 @@
+{
+  "name": "baking.stream-deck",
+  "version": "1.0",
+  "description": "Lets any plugin offer keys for a Stream Deck. Each plugin declares its keys once, then publishes how they look at each change.",
+  "points": {
+    "keys": {
+      "description": "Some keys of a plugin. It can add several entries, to make several groups.",
+      "type": "object",
+      "properties": {
+        "group": { "$ref": "#/$defs/text", "description": "Name of the group in the list where the user chooses. The name of the plugin by default." },
+        "state": {
+          "description": "Data of a contract of the plugin, such as `author.plugin@1/keys`: an object with the look of each key, by `id`. Each look is null, for a key with nothing to show now, or an object with `title` (a text, or one per language), and optionally `subtitle`, `color` (such as `#1873FF`), `lit` (what it stands for is on), `disabled` (pressing it does nothing now), and `image` (a PNG, JPEG or SVG as a `data:` address, drawn in place of all the rest).",
+          "type": "string",
+          "minLength": 1
+        },
+        "press": {
+          "description": "Function of a contract of the plugin, called with `{ \"key\": id }` when the user presses a key. If it fails, the key shows a warning. Without it, the keys only show something.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$", "description": "Unique in the plugin. The Stream Deck remembers it, so it must not change." },
+              "title": { "$ref": "#/$defs/text", "description": "Name in the list where the user chooses." },
+              "displayOnly": { "type": "boolean", "description": "Pressing it does nothing, although the other keys of the entry have a function." }
+            },
+            "required": ["id", "title"]
+          }
+        }
+      },
+      "required": ["state", "keys"],
+      "$defs": {
+        "text": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "object",
+              "properties": { "en": { "type": "string", "minLength": 1 } },
+              "additionalProperties": { "type": "string" },
+              "required": ["en"]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "data": {
+    "matchKeys": {
+      "description": "The look of the keys of this plugin: the score, the clock and the boost of the main match.",
+      "type": "object"
+    },
+    "status": {
+      "description": "Whether the Stream Deck software is connected.",
+      "type": "object",
+      "properties": {
+        "connected": { "type": "boolean" },
+        "installed": { "type": ["string", "null"], "description": "Version of the plugin that is connected in the Stream Deck software." },
+        "offered": { "type": "string", "description": "Version of the one that `install` opens." },
+        "listening": { "type": "boolean", "description": "False when another program prevents it." },
+        "supported": { "type": "boolean", "description": "Elgato makes its software for this system." }
+      },
+      "required": ["connected", "installed", "offered", "listening", "supported"]
+    }
+  },
+  "functions": {
+    "install": { "description": "Opens the plugin for the Stream Deck software, which then asks the user to install it." }
+  }
+}
