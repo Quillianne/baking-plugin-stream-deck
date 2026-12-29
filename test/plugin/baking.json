@@ -1,0 +1,23 @@
+{
+  "id": "test.keys",
+  "name": "Test keys",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "Quillianne",
+  "license": "GPL-3.0-or-later",
+  "logic": { "node": "main.js" },
+  "provides": ["contract.json"],
+  "extends": [
+    {
+      "point": "baking.stream-deck@1/keys",
+      "entry": {
+        "state": "test.keys@1/keys",
+        "press": "test.keys@1/pressKey",
+        "keys": [
+          { "id": "count", "title": { "en": "Count", "fr": "Compter" } },
+          { "id": "fail", "title": "Fail" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "test.keys",
+  "version": "1.0",
+  "data": { "keys": { "type": "object" } },
+  "functions": { "pressKey": { "input": { "type": "object", "required": ["key"] } } }
+}
