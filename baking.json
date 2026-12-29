@@ -34,15 +34,15 @@
         "group": { "en": "Boost", "fr": "Boost" },
         "state": "baking.stream-deck@1/matchKeys",
         "keys": [
-          { "id": "boost", "title": { "en": "Followed player, or you", "fr": "Joueur suivi, ou toi" } },
-          { "id": "boostBlue1", "title": { "en": "Blue 1", "fr": "Bleu 1" } },
-          { "id": "boostBlue2", "title": { "en": "Blue 2", "fr": "Bleu 2" } },
-          { "id": "boostBlue3", "title": { "en": "Blue 3", "fr": "Bleu 3" } },
-          { "id": "boostBlue4", "title": { "en": "Blue 4", "fr": "Bleu 4" } },
-          { "id": "boostOrange1", "title": { "en": "Orange 1", "fr": "Orange 1" } },
-          { "id": "boostOrange2", "title": { "en": "Orange 2", "fr": "Orange 2" } },
-          { "id": "boostOrange3", "title": { "en": "Orange 3", "fr": "Orange 3" } },
-          { "id": "boostOrange4", "title": { "en": "Orange 4", "fr": "Orange 4" } }
+          { "id": "boost", "title": { "en": "Boost of the followed player, or yours", "fr": "Boost du joueur suivi, ou le tien" } },
+          { "id": "boostBlue1", "title": { "en": "Boost blue 1", "fr": "Boost bleu 1" } },
+          { "id": "boostBlue2", "title": { "en": "Boost blue 2", "fr": "Boost bleu 2" } },
+          { "id": "boostBlue3", "title": { "en": "Boost blue 3", "fr": "Boost bleu 3" } },
+          { "id": "boostBlue4", "title": { "en": "Boost blue 4", "fr": "Boost bleu 4" } },
+          { "id": "boostOrange1", "title": { "en": "Boost orange 1", "fr": "Boost orange 1" } },
+          { "id": "boostOrange2", "title": { "en": "Boost orange 2", "fr": "Boost orange 2" } },
+          { "id": "boostOrange3", "title": { "en": "Boost orange 3", "fr": "Boost orange 3" } },
+          { "id": "boostOrange4", "title": { "en": "Boost orange 4", "fr": "Boost orange 4" } }
         ]
       }
     }
