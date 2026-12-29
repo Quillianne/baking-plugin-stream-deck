@@ -1,0 +1,7 @@
+{
+  "Description": "Affiche un match de Rocket League sur vos touches, et le commande, avec BakingCore et ses plugins.",
+  "com.quillianne.bakingrl.key": {
+    "Name": "BakingRL",
+    "Tooltip": "Choisissez dans ses réglages ce qu’elle affiche ou fait."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.quillianne.bakingrl",
+  "Name": "BakingRL",
+  "Version": "0.1.0.0",
+  "Author": "Quillianne",
+  "Description": "Shows a Rocket League match on your keys, and controls it, with BakingCore and its plugins.",
+  "URL": "https://github.com/Quillianne/BakingCore",
+  "Category": "BakingRL",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Software": { "MinimumVersion": "7.1" },
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "10" },
+    { "Platform": "mac", "MinimumVersion": "12" }
+  ],
+  "Nodejs": { "Version": "24" },
+  "Actions": [
+    {
+      "UUID": "com.quillianne.bakingrl.key",
+      "Name": "BakingRL",
+      "Tooltip": "Choose what it shows or does in its settings.",
+      "Icon": "imgs/action",
+      "PropertyInspectorPath": "ui/key.html",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "imgs/key", "TitleAlignment": "bottom" }]
+    }
+  ]
+}
