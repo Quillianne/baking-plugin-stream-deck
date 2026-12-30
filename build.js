@@ -2,7 +2,7 @@
 // file that the user opens. With `--watch`, does it again at each change, but this file.
 import { execFile } from "node:child_process";
 import { watch } from "node:fs";
-import { cp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { build, context } from "esbuild";
@@ -52,9 +52,28 @@ const copy = async () => {
   await writeFile(`${folder}/bin/package.json`, '{ "type": "module" }\n');
 };
 
+/** The licences of the packages that ended up in a bundle: they ask to go with it. */
+async function licences({ metafile }) {
+  const inputs = Object.values(metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs));
+  const packages = new Set(
+    inputs.map((path) => /^.*node_modules\/(?:@[^/]+\/)?[^/]+/.exec(path)?.[0]).filter(Boolean),
+  );
+  const texts = [...packages].sort().map(async (path) => {
+    const { name, version } = JSON.parse(await readFile(`${path}/package.json`, "utf8"));
+    const file = (await readdir(path)).find((file) => /^licen[cs]e/i.test(file));
+    if (!file) throw new Error(`${name} comes without its licence`);
+    return `${name} ${version}\n\n${(await readFile(`${path}/${file}`, "utf8")).trim()}\n`;
+  });
+  return (await Promise.all(texts)).join(`\n${"-".repeat(72)}\n\n`);
+}
+
 await rm("dist", { recursive: true, force: true });
-await Promise.all([logic, plugin, panel].map((options) => build(options)));
+const [ours, theirs] = await Promise.all(
+  [logic, plugin, panel].map((options) => build({ ...options, metafile: true })),
+);
 await copy();
+await writeFile("dist/web/licenses.txt", await licences(ours));
+await writeFile(`${folder}/licenses.txt`, await licences(theirs));
 
 // Checks the manifest and the images, then makes the file.
 const cli = fileURLToPath(new URL("bin/streamdeck.mjs", import.meta.resolve("@elgato/cli/package.json")));

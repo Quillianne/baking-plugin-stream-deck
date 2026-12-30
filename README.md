@@ -140,3 +140,6 @@ software: **nothing was tried yet with the real one, nor with a real Stream Deck
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). Stream Deck and Elgato are trademarks of
 Corsair. This project has no link with them.
+
+The packages that are part of the two halves are under the MIT licence. Their texts are
+in `licenses.txt`, in each half.
