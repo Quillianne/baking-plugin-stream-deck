@@ -157,7 +157,7 @@ export function drawKey(look: Look | null, { language, displayOnly }: Drawing): 
 
     const subtitle = clean(say(look.subtitle ?? "", language));
     const small = subtitle ? fit(subtitle, 22, 20, 2) : undefined;
-    const large = fit(clean(say(look.title, language)), 46, 24, small?.lines.length === 2 ? 1 : 2);
+    const large = fit(clean(say(look.title, language)), 46, 20, small?.lines.length === 2 ? 1 : 2);
     const heights = [large, small].map((block) => (block ? block.lines.length * block.size * LINE : 0));
     const gap = small ? 8 : 0;
     let top = (SIZE - (heights[0] ?? 0) - (heights[1] ?? 0) - gap) / 2;

@@ -13,6 +13,10 @@ test("writes in the language of the Stream Deck, or in English", () => {
   assert.deepEqual(linesOf(drawKey(look, { ...drawing, language: "de" })), ["Resume"]);
 });
 
+test("a word of eleven letters stays whole", () => {
+  assert.deepEqual(linesOf(drawKey({ title: "Automatique" }, drawing)), ["Automatique"]);
+});
+
 test("makes a long name smaller, then cuts it", () => {
   const [short] = sizesOf(drawKey({ title: "Zoé" }, drawing));
   const [long] = sizesOf(drawKey({ title: "Croissantissime" }, drawing));
