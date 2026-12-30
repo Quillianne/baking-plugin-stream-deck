@@ -37,11 +37,12 @@ const plugin = {
   target: "node24",
 };
 const panel = {
-  entryPoints: ["src/panel/panel.ts"],
-  outfile: "dist/web/panel.js",
+  entryPoints: { panel: "src/panel/panel.ts", style: "src/panel/style.css" },
+  outdir: "dist/web",
   bundle: true,
   format: "esm",
   target: "es2022",
+  loader: { ".woff2": "file", ".woff": "empty" },
   // The app gives pages its own copy of the SDK.
   alias: { "@bakingcore/sdk": "/sdk.js" },
   external: ["/sdk.js"],
@@ -53,8 +54,9 @@ const copy = async () => {
 };
 
 /** The licences of the packages that ended up in a bundle: they ask to go with it. */
-async function licences({ metafile }) {
-  const inputs = Object.values(metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs));
+async function licences(...bundles) {
+  const outputs = bundles.flatMap(({ metafile }) => Object.values(metafile.outputs));
+  const inputs = outputs.flatMap(({ inputs }) => Object.keys(inputs));
   const packages = new Set(
     inputs.map((path) => /^.*node_modules\/(?:@[^/]+\/)?[^/]+/.exec(path)?.[0]).filter(Boolean),
   );
@@ -68,11 +70,11 @@ async function licences({ metafile }) {
 }
 
 await rm("dist", { recursive: true, force: true });
-const [ours, theirs] = await Promise.all(
+const [ours, theirs, page] = await Promise.all(
   [logic, plugin, panel].map((options) => build({ ...options, metafile: true })),
 );
 await copy();
-await writeFile("dist/web/licenses.txt", await licences(ours));
+await writeFile("dist/web/licenses.txt", await licences(ours, page));
 await writeFile(`${folder}/licenses.txt`, await licences(theirs));
 
 // Checks the manifest and the images, then makes the file.
