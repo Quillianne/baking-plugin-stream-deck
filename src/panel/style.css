@@ -132,6 +132,8 @@ button[aria-pressed="true"]:hover:not(:disabled) {
   display: block;
   width: 84px;
   height: 84px;
+  /* The keys of a Stream Deck are round at the corners, and drawn for it. */
+  border-radius: 11px;
   /* Some keys have the colour of the page. */
   outline: 1px solid var(--line);
   outline-offset: -1px;
