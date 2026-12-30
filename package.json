@@ -1,6 +1,6 @@
 {
   "name": "baking-plugin-stream-deck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Keys of a Stream Deck for BakingCore and its plugins",
   "license": "GPL-3.0-or-later",
