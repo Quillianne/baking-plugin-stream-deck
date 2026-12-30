@@ -11,6 +11,9 @@ take the name and the team color of the players, and light up or dim with the ga
 | Score, clock, boost of the followed player or of a place such as "Blue 1" | this plugin |
 | Pause or resume, HUD, camera on the ball or on a player, moves in a replay | [Cast](https://github.com/Quillianne/baking-plugin-cast) |
 | Streak, wins and losses, goals, saves, new session | [Session](https://github.com/Quillianne/baking-plugin-session) |
+| Previous and next moment of a replay | [Replays](https://github.com/Quillianne/baking-plugin-replays) |
+| Score of the series, a win more or less for a team | [Tournament](https://github.com/Quillianne/baking-plugin-tournament) |
+| Automatic, waiting, break or match screen, countdown | [Overlay Editor](https://github.com/Quillianne/baking-plugin-overlay-editor) |
 
 Any other plugin can [add its own](#add-the-keys-of-your-plugin).
 
