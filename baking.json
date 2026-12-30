@@ -1,7 +1,7 @@
 {
   "id": "baking.stream-deck",
   "name": "Stream Deck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "api": 2,
   "description": "Puts the match, and the controls of the other plugins, on the keys of a Stream Deck.",
   "author": "Quillianne",

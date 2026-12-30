@@ -1,0 +1,174 @@
+@import "./look.css";
+
+/* Layout: a column with what matters, then the page. */
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  flex: none;
+  align-self: flex-start;
+  width: 220px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--side);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 24px 24px;
+}
+
+/* Controls */
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--button);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  background: var(--button-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.main,
+.button.main {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+button.main:hover:not(:disabled),
+.button.main:hover {
+  background: var(--accent-strong);
+}
+
+button[aria-pressed="true"],
+button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--chosen);
+  color: var(--on-chosen);
+}
+
+/* Whether the Stream Deck is there */
+
+#link {
+  padding: 12px 16px;
+}
+
+#state {
+  margin-top: 10px;
+}
+
+#advice {
+  margin-top: 2px;
+}
+
+#install {
+  margin-top: 12px;
+}
+
+#problem {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: var(--bad-ground);
+  overflow-wrap: anywhere;
+}
+
+/* The keys */
+
+.note {
+  max-width: 80ch;
+  margin-top: 2px;
+}
+
+#groups > h3 {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 84px);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.key {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.key img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  /* The keys of a Stream Deck are round at the corners, and drawn for it. */
+  border-radius: 11px;
+  /* Some keys have the colour of the page. */
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+button.key:hover:not(:disabled) {
+  background: none;
+}
+
+button.key:hover img {
+  filter: brightness(1.2);
+}
+
+button.key:active img {
+  transform: scale(0.96);
+}
+
+@media (max-width: 820px) {
+  aside {
+    width: 190px;
+  }
+
+  main {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    display: block;
+  }
+
+  aside {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+}
